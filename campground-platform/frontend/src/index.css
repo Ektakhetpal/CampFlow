@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Leaflet CSS - Required for map */
+@import 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+
+/* Hide link text in map popup */
+.leaflet-popup-content a {
+  text-decoration: none !important;
+  display: inline-block !important;
+}
+.leaflet-popup-content a::after {
+  display: none !important;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #fdf5f7;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-2.5 rounded-xl hover:bg-primary/90 transition-all duration-200 font-medium text-sm;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-white px-6 py-2.5 rounded-xl hover:bg-secondary/90 transition-all duration-200 font-medium text-sm;
+  }
+
+  .btn-outline {
+    @apply border border-primary/30 text-primary px-6 py-2.5 rounded-xl hover:bg-primary/5 transition-all duration-200 font-medium text-sm;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-soft hover:shadow-hover transition-all duration-300 overflow-hidden border border-pink-100;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 border border-pink-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all bg-white text-sm;
+  }
+
+  .badge-pink {
+    @apply bg-accent text-primary px-3 py-1 rounded-full text-xs font-medium;
+  }
+}
